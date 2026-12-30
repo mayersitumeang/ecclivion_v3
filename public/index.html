@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecclivion — Church Finance &amp; Management</title>
+  <link rel="icon" type="image/png" href="assets/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Gaya tampilan, dipecah per modul. Urutan dipertahankan. -->
+  <link rel="stylesheet" href="css/modules/00-dasar.css?v=4">
+  <link rel="stylesheet" href="css/modules/01-navigasi.css?v=4">
+  <link rel="stylesheet" href="css/modules/02-konten.css?v=4">
+  <link rel="stylesheet" href="css/modules/03-tabel.css?v=4">
+  <link rel="stylesheet" href="css/modules/04-modal-form.css?v=4">
+  <link rel="stylesheet" href="css/modules/05-anggota.css?v=4">
+  <link rel="stylesheet" href="css/modules/06-anggaran.css?v=4">
+  <link rel="stylesheet" href="css/modules/07-akuntansi.css?v=4">
+  <link rel="stylesheet" href="css/modules/08-pengaturan.css?v=4">
+  <link rel="stylesheet" href="css/modules/09-laporan.css?v=4">
+  <link rel="stylesheet" href="css/modules/10-login.css?v=11">
+  <link rel="stylesheet" href="css/modules/11-invoice.css?v=4">
+  <link rel="stylesheet" href="css/modules/12-pemeriksaan.css?v=4">
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="vendor/exceljs.min.js"></script>
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/jspdf.plugin.autotable.min.js"></script>
+  <script src="vendor/sweetalert2.all.min.js"></script>
+</head>
+<body>
+  <!-- Modul aplikasi. URUTAN PEMUATAN WAJIB DIPERTAHANKAN:
+       modul terdahulu menyediakan fungsi & konstanta untuk modul berikutnya,
+       dan 17-auth-init.js harus terakhir karena menjalankan init(). -->
+  <script src="js/modules/00-inti.js?v=7"></script>
+  <script src="js/modules/01-dashboard.js?v=4"></script>
+  <script src="js/modules/02-anggota.js?v=4"></script>
+  <script src="js/modules/03-export.js?v=4"></script>
+  <script src="js/modules/04-keluarga.js?v=4"></script>
+  <script src="js/modules/05-aset-tetap.js?v=4"></script>
+  <script src="js/modules/06-kontak.js?v=4"></script>
+  <script src="js/modules/07-organisasi.js?v=4"></script>
+  <script src="js/modules/08-anggaran.js?v=5"></script>
+  <script src="js/modules/09a-penerimaan-tunai.js?v=4"></script>
+  <script src="js/modules/09b-penerimaan-penagihan.js?v=4"></script>
+  <script src="js/modules/09c-approval-penerimaan.js?v=4"></script>
+  <script src="js/modules/09d-jurnal-penerimaan-alur.js?v=4"></script>
+  <script src="js/modules/09e-jurnal-penerimaan.js?v=4"></script>
+  <script src="js/modules/09f-jurnal-piutang-alur.js?v=4"></script>
+  <script src="js/modules/09g-penerimaan-uang.js?v=4"></script>
+  <script src="js/modules/09h-jurnal-piutang.js?v=4"></script>
+  <script src="js/modules/09i-approval-jurnal.js?v=4"></script>
+  <script src="js/modules/10a-uang-muka.js?v=6"></script>
+  <script src="js/modules/10b-approval-uang-muka.js?v=4"></script>
+  <script src="js/modules/10c-pertanggungjawaban.js?v=4"></script>
+  <script src="js/modules/10d-pengeluaran-tunai.js?v=5"></script>
+  <script src="js/modules/10e-pengeluaran-penagihan.js?v=4"></script>
+  <script src="js/modules/10f-approval-pengeluaran.js?v=4"></script>
+  <script src="js/modules/10g-jurnal-pengeluaran.js?v=4"></script>
+  <script src="js/modules/10h-jurnal-utang.js?v=4"></script>
+  <script src="js/modules/10i-approval-jurnal-pengeluaran.js?v=4"></script>
+  <script src="js/modules/11-kas-bank.js?v=4"></script>
+  <script src="js/modules/12-akuntansi.js?v=4"></script>
+  <script src="js/modules/12b-jurnal-koreksi.js?v=4"></script>
+  <script src="js/modules/13-pengaturan.js?v=4"></script>
+  <script src="js/modules/14-sentral-laporan.js?v=4"></script>
+  <script src="js/modules/15-master-data.js?v=4"></script>
+  <script src="js/modules/16-pemeriksaan.js?v=4"></script>
+  <script src="js/modules/16b-mode-offline.js?v=2"></script>
+  <script src="js/modules/17-auth-init.js?v=12"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+/* Ecclivion — 00-dasar.css · Variabel warna, reset, tipografi, layout dasar
+   Pecahan dari styles.css. Urutan pemuatan di index.html dipertahankan. */
+/* ============================================================
+   ECCLIVION — Church Finance & Management
+   Palet warna diturunkan dari logo: biru royal + emas
+   ============================================================ */
+:root{
+  --navy-950:#07264D;
+  --navy-900:#0A3568;
+  --navy-800:#0C3B75;
+  --blue-600:#1257A6;
+  --blue-500:#2E7CD1;
+  --blue-300:#7FB2E8;
+  --sky-100:#E4EEF9;
+  --gold-600:#D98E04;
+  --gold-500:#F0A202;
+  --gold-300:#FFC94D;
+  --gold-100:#FDF2D9;
+  --bg:#F2F5FA;
+  --card:#FFFFFF;
+  --ink:#14273F;
+  --muted:#5B6B80;
+  --line:#E1E8F2;
+  --danger:#C0392B;
+  --ok:#1E8E5A;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(10,53,104,.06), 0 8px 24px -12px rgba(10,53,104,.14);
+  --sidebar-w:264px;
+  --font:'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{font-size:16px}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit}
+img{max-width:100%; display:block}
+a{color:var(--blue-600)}
+
+/* ---------- Layout ---------- */
+.app{display:flex; min-height:100vh}
+.main{flex:1; min-width:0; margin-left:var(--sidebar-w); display:flex; flex-direction:column}

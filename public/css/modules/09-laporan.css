@@ -1,0 +1,59 @@
+/* Ecclivion — 09-laporan.css · Sentral Laporan & pita hierarki
+   Pecahan dari styles.css. Urutan pemuatan di index.html dipertahankan. */
+/* Sentral Laporan — Unified Reports Console */
+.sr-head{margin-bottom:14px}
+.sr-head h2{margin:0 0 3px; font-size:20px; font-weight:800; color:#2C3E50; letter-spacing:.02em; display:inline-block; border-bottom:3px solid var(--blue-600); padding-bottom:4px}
+.sr-console{padding:0}
+.sr-cols{display:grid; grid-template-columns:1fr 1px 1fr; gap:0}
+@media(max-width:900px){.sr-cols{grid-template-columns:1fr}}
+.sr-cols > div{padding:16px 20px}
+.sr-div{background:var(--line)}
+.sr-legend{font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#5E7189; padding-bottom:8px; margin-bottom:12px; border-bottom:1px solid var(--line)}
+.sr-radios{display:flex; gap:20px; margin-bottom:12px}
+.sr-radio{display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer}
+.sr-fields{margin-top:4px}
+.sr-check{display:flex; align-items:center; gap:8px; font-size:13px; margin-top:9px; cursor:pointer; color:#41505F}
+.sr-bar{display:flex; align-items:center; gap:8px; padding:12px 20px; border-top:1px solid var(--line); flex-wrap:wrap}
+.sr-report{margin-top:18px; padding:26px 28px}
+.sr-kop{text-align:center; padding-bottom:16px; margin-bottom:14px; border-bottom:1px solid var(--line)}
+.sr-kop img{height:44px; margin-bottom:8px; display:inline-block}
+.sr-kop-name{font-size:17px; font-weight:800; color:var(--navy); letter-spacing:.01em}
+.sr-kop-title{font-size:13.5px; font-weight:800; color:#2C3E50; margin-top:6px; letter-spacing:.02em}
+.sr-kop-per{font-size:12px; color:var(--muted); margin-top:3px}
+.sr-table td, .sr-table th{font-size:12.5px}
+.sr-table .num{text-align:right; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:12px; white-space:nowrap}
+.sr-table thead th{background:#F8FAFC; font-size:10.5px; letter-spacing:.06em}
+.sr-sect td{background:#E8EDF2 !important; font-weight:800; color:#2C3E50; text-transform:uppercase; font-size:11.5px; letter-spacing:.04em}
+.sr-sub td{background:#F6F8FB !important; font-weight:700; color:#41505F}
+.sr-total td{border-top:1.5px solid #CBD5E1; font-weight:800}
+.sr-grand td{border-top:2px solid var(--navy); border-bottom:3px double var(--navy); font-weight:800; background:#F8FAFC}
+.sr-foot{margin-top:14px; padding:9px 13px; border-radius:8px; font-size:12px; font-weight:700}
+.sr-foot.ok{background:#E7F6EE; color:#0E8A60}
+.sr-foot.bad{background:#FBE9E9; color:#C23333}
+
+/* Sentral Laporan — Buku Besar */
+.sr-acct{padding:14px 20px; border-top:1px solid var(--line)}
+.sr-acct select{max-width:520px}
+.bb-acc{margin-bottom:22px}
+.bb-head{display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background:#D7F3FA; color:#0E6F86; border-radius:7px; padding:9px 14px; margin-bottom:10px;
+  font-size:12.5px; font-weight:700}
+.bb-awal{font-weight:700; white-space:nowrap}
+
+/* Sentral Laporan — Anggaran & Realisasi */
+.ang-bar{position:relative; height:19px; border-radius:5px; background:#E8EDF2; overflow:hidden}
+.ang-fill{position:absolute; inset:0 auto 0 0; border-radius:5px; transition:width .3s}
+.ang-pct{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:10.5px; font-weight:800; letter-spacing:.02em}
+.modal-lg{max-width:760px}
+
+/* Pita konteks hierarki Sinode → Klasis → Gereja */
+.hier-crumb{display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  background:#EAF2FD; border:1px solid #CFE0F7; color:#1257A6;
+  border-radius:9px; padding:9px 14px; margin:0 0 14px; font-size:12.5px}
+.hier-crumb a{color:#1257A6; text-decoration:none; font-weight:600}
+.hier-crumb a:hover{text-decoration:underline}
+.hier-crumb b{color:var(--navy)}
+.hier-crumb .hc-sep{color:#8FB4E3}
+.hier-crumb .muted{color:#5E7189}
+.hier-crumb .btn-mini{margin-left:auto}

@@ -1,0 +1,151 @@
+/* Ecclivion — 01-navigasi.css · Sidebar, grup laporan, topbar
+   Pecahan dari styles.css. Urutan pemuatan di index.html dipertahankan. */
+/* ---------- Sidebar ---------- */
+.sidebar{
+  position:fixed; inset:0 auto 0 0; width:var(--sidebar-w); z-index:40;
+  background:linear-gradient(178deg, var(--navy-950) 0%, var(--navy-800) 62%, #0F4486 100%);
+  color:#DCE8F7; display:flex; flex-direction:column;
+  overflow-y:auto; scrollbar-width:thin;
+}
+.brand{
+  display:flex; align-items:center; gap:14px;
+  padding:20px 18px 18px;
+  border-bottom:1px solid rgba(255,255,255,.09);
+}
+.brand-logo{
+  width:68px; height:68px; flex:none; background:#fff; border-radius:15px;
+  display:flex; align-items:center; justify-content:center; padding:5px;
+  box-shadow:0 5px 16px -4px rgba(0,0,0,.45);
+}
+.brand-logo img{width:100%; height:100%; object-fit:contain}
+.brand-name{font-weight:800; font-size:1.5rem; letter-spacing:.2px; color:#fff; line-height:1.1}
+.brand-sub{font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-300); font-weight:600}
+
+.nav{padding:14px 12px 20px; flex:1}
+.nav-label{
+  font-size:.62rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  color:rgba(255,201,77,.85); padding:16px 12px 6px;
+}
+.nav-item{
+  display:flex; align-items:center; gap:11px; width:100%;
+  padding:10px 12px; border:0; background:transparent; color:#C7D8EE;
+  border-radius:10px; cursor:pointer; font-size:.9rem; font-weight:500;
+  text-align:left; transition:background .18s, color .18s; position:relative;
+}
+.nav-item svg{width:19px; height:19px; flex:none; stroke:currentColor}
+.nav-item:hover{background:rgba(255,255,255,.08); color:#fff}
+.nav-item.active{background:rgba(255,255,255,.12); color:#fff; font-weight:700}
+.nav-item.active::before{
+  content:""; position:absolute; left:-12px; top:8px; bottom:8px; width:4px;
+  border-radius:0 4px 4px 0;
+  background:linear-gradient(180deg, var(--gold-300), var(--gold-500));
+}
+.nav-item .soon{
+  margin-left:auto; font-size:.58rem; font-weight:700; letter-spacing:.06em;
+  color:var(--navy-900); background:var(--gold-300);
+  padding:2px 7px; border-radius:99px;
+}
+/* ---- Collapsible report groups (Sentral Laporan) ---- */
+.nav-group{margin:1px 0}
+.nav-group-head{
+  display:flex; align-items:center; gap:11px; width:100%;
+  padding:10px 12px; border:0; background:transparent; color:#C7D8EE;
+  border-radius:10px; cursor:pointer; font-size:.9rem; font-weight:600;
+  text-align:left; transition:background .18s, color .18s;
+}
+.nav-group-head svg{width:19px; height:19px; flex:none; stroke:currentColor}
+.nav-group-head:hover{background:rgba(255,255,255,.08); color:#fff}
+.nav-group-head .chev{margin-left:auto; display:inline-flex; opacity:.75; transition:transform .22s ease}
+.nav-group-head .chev svg{width:15px; height:15px}
+.nav-group.open>.nav-group-head{color:#fff}
+.nav-group.open>.nav-group-head .chev{transform:rotate(180deg); opacity:1}
+.nav-group-body{overflow:hidden; max-height:0; transition:max-height .26s ease; margin-left:9px; padding-left:8px; border-left:1px solid rgba(255,255,255,.10)}
+.nav-group.open>.nav-group-body{max-height:520px}
+.nav-item.nav-sub{padding:9px 12px 9px 26px; font-size:.855rem; font-weight:500}
+.nav-item.nav-sub .nav-dot{
+  position:absolute; left:11px; top:50%; transform:translateY(-50%);
+  width:6px; height:6px; border-radius:50%; box-sizing:border-box;
+  border:1.5px solid rgba(199,216,238,.5); background:transparent; transition:border-color .18s, background .18s;
+}
+.nav-item.nav-sub:hover .nav-dot{border-color:rgba(255,255,255,.85)}
+.nav-item.nav-sub.active .nav-dot{border-color:var(--gold-300); background:var(--gold-300)}
+.nav-item.nav-sub.active::before{display:none}
+.sidebar-foot{padding:14px 18px; font-size:.8rem; line-height:1.55; white-space:nowrap; color:rgba(199,216,238,.62); border-top:1px solid rgba(255,255,255,.09)}
+
+/* ---------- Topbar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:30;
+  background:rgba(255,255,255,.92); backdrop-filter:blur(8px);
+  padding:14px 28px; display:flex; align-items:center; gap:16px;
+  border-bottom:1px solid var(--line);
+}
+.topbar::after{
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px;
+  background:linear-gradient(90deg, var(--blue-600) 0%, var(--blue-500) 45%, var(--gold-500) 100%);
+  opacity:.85;
+}
+.page-title{font-size:1.22rem; font-weight:800; letter-spacing:-.01em}
+.page-crumb{font-size:.74rem; color:var(--muted); font-weight:500}
+.topbar-right{margin-left:auto; display:flex; align-items:center; gap:12px}
+.date-chip{
+  font-size:.78rem; color:var(--muted); background:var(--sky-100);
+  padding:7px 13px; border-radius:99px; font-weight:600; white-space:nowrap;
+}
+.user-chip{display:flex; align-items:center; gap:9px}
+.user-chip .avatar{
+  width:36px; height:36px; border-radius:50%;
+  background:linear-gradient(135deg, var(--blue-600), var(--navy-900));
+  color:#fff; font-weight:700; font-size:.8rem;
+  display:flex; align-items:center; justify-content:center;
+}
+.user-chip .u-name{font-size:.82rem; font-weight:700; line-height:1.1}
+.user-chip .u-role{font-size:.68rem; color:var(--muted)}
+
+/* ============================================================
+   TOMBOL ON/OFF MENU SAMPING
+   Sakelar kecil di bawah logo untuk menyembunyikan atau
+   menampilkan sidebar. Pilihan pengguna diingat antar sesi.
+   ============================================================ */
+.side-toggle{
+  display:flex; align-items:center; gap:8px; cursor:pointer;
+  margin:12px 18px 14px; padding:5px 9px;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+  border-radius:20px; color:#BFD4EE; font-size:11px; font-weight:700;
+  letter-spacing:.04em; transition:background .18s, border-color .18s;
+}
+.side-toggle:hover{ background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.28); }
+.side-toggle:focus-visible{ outline:2px solid #7FB2F0; outline-offset:2px; }
+.side-toggle-track{
+  position:relative; width:30px; height:16px; flex:0 0 auto;
+  background:#2DD4BF; border-radius:9px; transition:background .2s;
+}
+.side-toggle-knob{
+  position:absolute; top:2px; left:16px; width:12px; height:12px;
+  background:#fff; border-radius:50%; transition:left .2s;
+  box-shadow:0 1px 3px rgba(0,0,0,.3);
+}
+.side-toggle-label{ white-space:nowrap; }
+
+/* Keadaan tertutup — hanya pada tampilan lebar (di layar kecil sidebar
+   sudah punya perilaku geser sendiri lewat tombol menu).
+   Sidebar digeser memakai properti left, bukan transform, karena elemen
+   position:fixed di dalam induk ber-transform akan ikut tergeser sehingga
+   sakelarnya jadi tak terjangkau. */
+@media (min-width: 921px){
+  .sidebar{ transition:left .24s ease; }
+  .main{ transition:margin-left .24s ease; }
+  body.sidebar-tertutup .sidebar{ left:calc(-1 * var(--sidebar-w)); }
+  body.sidebar-tertutup .main{ margin-left:0; }
+
+  /* Sakelar tetap terlihat di pojok kiri atas saat sidebar tersembunyi */
+  body.sidebar-tertutup .side-toggle{
+    position:fixed; top:12px; left:12px; z-index:60; margin:0;
+    background:linear-gradient(120deg, var(--navy-950), var(--blue-600));
+    border-color:rgba(255,255,255,.32); color:#fff;
+    box-shadow:0 4px 14px rgba(9,18,33,.28);
+  }
+  body.sidebar-tertutup .side-toggle-track{ background:#64748B; }
+  body.sidebar-tertutup .side-toggle-knob{ left:2px; }
+}
+/* Di layar kecil sakelar ini tidak diperlukan */
+@media (max-width: 920px){ .side-toggle{ display:none; } }

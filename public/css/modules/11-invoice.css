@@ -1,0 +1,95 @@
+/* Ecclivion — 11-invoice.css · Item invoice, cetak invoice, seksi form, departemen
+   Pecahan dari styles.css. Urutan pemuatan di index.html dipertahankan. */
+/* ===== Invoice item lines (Penerimaan Dari Penagihan) ===== */
+.inv-items-head{display:flex; align-items:center; justify-content:space-between; margin:24px 0 10px}
+.inv-items-title{font-weight:800; font-size:1rem; color:#1F2C3D; display:flex; align-items:center; gap:8px}
+.inv-items-title svg{width:18px; height:18px; color:var(--blue-600)}
+.inv-items-table th{background:#EEF1F6; color:#5B6B80; font-size:11px; letter-spacing:.04em; text-transform:uppercase}
+.inv-items-table td{vertical-align:middle}
+.inv-items-table input{padding:8px 10px; border:1px solid #D6DEE8; border-radius:8px; font-size:.9rem; background:#fff}
+.inv-items-table input:focus{outline:none; border-color:var(--blue-600); box-shadow:0 0 0 3px rgba(18,87,166,.12)}
+.inv-grand{display:flex; justify-content:flex-end; align-items:center; gap:18px; background:#F3F5F9; border-radius:10px; padding:14px 20px; margin-top:14px; font-size:1.05rem; color:#5B6B80}
+.inv-grand b{color:var(--blue-600); font-size:1.25rem; font-weight:800}
+
+/* ===== Cetak Invoice (Penerimaan Dengan Penagihan) ===== */
+.print-overlay{position:fixed; inset:0; z-index:200; background:#EEF1F6; overflow-y:auto; padding:0 0 50px}
+.print-topbar{position:sticky; top:0; z-index:2; display:flex; justify-content:space-between; align-items:center; padding:14px 22px; background:#F4F6F9; border-bottom:1px solid var(--line)}
+.invoice-sheet{max-width:720px; margin:24px auto; background:#fff; border-radius:10px; box-shadow:0 12px 34px -14px rgba(7,38,77,.28); padding:0 36px 32px}
+.inv-topline{height:5px; background:var(--blue-600); margin:0 -36px 26px; border-radius:10px 10px 0 0}
+.inv-hd{display:flex; justify-content:space-between; align-items:flex-start; gap:20px}
+.inv-hd-org{display:flex; gap:12px; align-items:flex-start}
+.inv-logo{width:54px; height:54px; object-fit:contain}
+.inv-org-name{font-weight:800; font-size:15px; color:#1F2C3D; line-height:1.25}
+.inv-org-meta{font-size:11px; color:var(--muted); line-height:1.5; max-width:330px}
+.inv-hd-box{border:1.5px solid var(--blue-600); border-radius:8px; padding:10px 18px; text-align:right; min-width:170px}
+.inv-word{font-size:26px; font-weight:800; color:var(--blue-600); letter-spacing:1px; line-height:1}
+.inv-box-no{font-size:12px; font-weight:700; color:#1F2C3D; margin-top:4px}
+.inv-box-date{font-size:10px; color:var(--muted)}
+.inv-hr{border-top:1px solid var(--line); margin:22px 0}
+.inv-title-row{display:flex; justify-content:space-between; align-items:center}
+.inv-big-no{font-size:23px; font-weight:800; color:#0A2A55}
+.inv-big-date{font-size:12px; color:var(--muted); margin-top:2px}
+.inv-status-chip{display:inline-block; background:#DDF3E4; color:#1B7F4C; font-weight:800; font-size:11px; letter-spacing:.04em; padding:6px 14px; border-radius:20px}
+.inv-parties{display:grid; grid-template-columns:1.1fr 1fr; gap:26px; margin:22px 0}
+.inv-label{font-size:10px; font-weight:800; letter-spacing:.06em; color:var(--blue-600); text-transform:uppercase; margin-bottom:6px}
+.inv-cust-name{font-size:16px; font-weight:800; color:#1F2C3D}
+.inv-cust-addr{font-size:12px; color:#5B6B80; line-height:1.55; margin-top:3px}
+.inv-meta-row{display:flex; justify-content:space-between; gap:14px; padding:4px 0; font-size:13px}
+.inv-meta-row span{color:var(--muted)}
+.inv-meta-row b{color:#1F2C3D; text-align:right}
+.inv-items{width:100%; border-collapse:collapse; margin-top:4px}
+.inv-items th{background:#F4F6F9; color:#5B6B80; font-size:10px; letter-spacing:.05em; text-transform:uppercase; padding:11px 12px; text-align:left; border-bottom:1px solid var(--line)}
+.inv-items td{padding:13px 12px; border-bottom:1px solid var(--line); font-size:13px; color:#1F2C3D}
+.inv-totals{margin-top:16px; display:flex; flex-direction:column; align-items:flex-end; gap:8px}
+.inv-tot-row{display:flex; gap:44px; justify-content:space-between; min-width:270px; font-size:13px; color:#5B6B80}
+.inv-tot-row.grand{font-size:17px; font-weight:800; color:var(--blue-600); border-top:1px solid var(--line); padding-top:10px}
+.inv-tot-row.grand span:first-child{color:#1F2C3D}
+.inv-note{margin-top:20px; background:#EFF5FF; border:1px solid #DCE8FB; border-radius:8px; padding:12px 14px; font-size:12px; color:#3B5578}
+.inv-sign{display:flex; margin-top:8px}
+.inv-sign-col{min-width:240px}
+.inv-sign-box{min-height:70px; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end}
+.inv-sign-img{max-height:66px; object-fit:contain; margin-bottom:2px}
+.inv-sign-line{height:52px}
+.inv-sign-name{font-weight:700; font-size:13px; color:#1F2C3D; border-top:1px solid #1F2C3D; padding-top:4px; min-width:190px}
+.inv-sign-pos{font-size:11px; color:var(--muted)}
+.inv-sign-picker{margin-top:12px}
+.inv-sign-picker select{width:240px; padding:9px 11px; border:1px solid #D6DEE8; border-radius:8px; font-size:.9rem; background:#fff}
+.inv-foot{text-align:center; font-size:11px; color:var(--muted); margin-top:28px}
+@media print{
+  body > *:not(.print-overlay){display:none !important;}
+  .print-overlay{position:static !important; background:#fff !important; padding:0 !important; overflow:visible !important}
+  .no-print{display:none !important;}
+  .invoice-sheet{box-shadow:none !important; margin:0 auto !important; max-width:100% !important; border-radius:0}
+}
+
+/* ===== Form sections (Uang Muka) ===== */
+.fsect{background:#FAFBFD; border:1px solid #EAEEF3; border-radius:12px; padding:20px 22px; margin-bottom:16px}
+.fsect-title{font-weight:800; font-size:.95rem; color:#1F2C3D; margin:0 0 16px}
+.fsect-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px}
+.f-item .req{color:#C0392B}
+.adv-items th{background:#EEF1F6; color:#5B6B80; font-size:11px; letter-spacing:.04em; text-transform:uppercase}
+.adv-items td{vertical-align:middle; background:#fff}
+.adv-items input{padding:8px 10px; border:1px solid #D6DEE8; border-radius:8px; font-size:.9rem; background:#fff}
+.adv-items input:focus{outline:none; border-color:var(--blue-600); box-shadow:0 0 0 3px rgba(18,87,166,.12)}
+
+/* ===== Bidang & Departemen (hierarki) ===== */
+.dept-block{border:1px solid #E5EAF1; border-radius:12px; margin-top:14px; overflow:hidden}
+.dept-head{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; background:linear-gradient(90deg,#F1F5FB,#F7F9FC)}
+.dept-head-main{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.dept-kode{font-weight:800; color:var(--blue-600); background:#E5EEFA; border-radius:7px; padding:3px 10px; font-size:13px; letter-spacing:.03em}
+.dept-name{font-weight:800; color:#1F2C3D; font-size:1.02rem}
+.dept-head-act{display:flex; align-items:center; gap:8px}
+.dept-ket{padding:8px 16px 0; font-size:12.5px; color:#5B6B80}
+.dept-block .table-wrap{padding:12px 16px 16px}
+.dept-block table.data th{background:#EEF1F6}
+
+/* ===== Detail Pertanggungjawaban Uang Muka (redesign) ===== */
+.stl-hero{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; background:linear-gradient(100deg,#0A3568,#1257A6); color:#fff; border-radius:12px; padding:18px 22px; margin-bottom:16px}
+.stl-hero-form{font-size:1.25rem; font-weight:800; letter-spacing:.02em}
+.stl-hero-prog{font-size:.95rem; opacity:.96; margin-top:3px}
+.stl-hero-meta{font-size:.78rem; opacity:.82; margin-top:7px}
+.stl-hero-adv{font-size:.72rem; opacity:.85; margin-top:8px}
+.stl-cards{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:8px}
+.stl-card{background:#F7F9FC; border:1px solid #E7EDF5; border-radius:11px; padding:14px 16px}
+.stl-card span{display:block; font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:6px}
+.stl-card b{font-size:1.18rem; color:#0A2A55}

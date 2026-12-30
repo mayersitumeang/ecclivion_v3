@@ -1,0 +1,31 @@
+/* Ecclivion — 07-akuntansi.css · Akuntansi ISAK 35
+   Pecahan dari styles.css. Urutan pemuatan di index.html dipertahankan. */
+/* Neraca Pembuka (Akuntansi ISAK 35) */
+.ob-grid{display:grid; grid-template-columns:1fr 290px; gap:16px; align-items:start}
+@media(max-width:1000px){.ob-grid{grid-template-columns:1fr}}
+.ob-banner{background:#DDF6FB; color:#0E7490; border-radius:8px; padding:10px 14px; font-size:12.5px}
+.ob-table td{vertical-align:middle}
+.ob-table input, .ob-table select{border:1px solid var(--line); border-radius:8px; padding:6px 8px; font-family:inherit; font-size:12.5px}
+.ob-table input:disabled{background:#F4F6F9; color:var(--muted)}
+
+/* Jurnal Umum (Akuntansi ISAK 35) */
+.gj-banner{background:#E7F6EE; border:1px solid #BEE7D2; color:#1F5138; border-radius:10px; padding:12px 16px; font-size:12.5px; margin-bottom:14px; line-height:1.55}
+.gj-table tr.gj-first td{border-top:2px solid var(--line)}
+
+/* Buku Besar — mode filter periode */
+.gl-modes{display:flex; border:1.5px solid var(--blue-600); border-radius:9px; overflow:hidden}
+.gl-mode{background:#fff; color:var(--blue-600); border:none; padding:8px 16px; font-family:inherit; font-size:12.5px; font-weight:700; cursor:pointer; border-right:1.5px solid var(--blue-600)}
+.gl-mode:last-child{border-right:none}
+.gl-mode.on{background:#EAF1FB; color:var(--navy)}
+
+
+/* Laporan Keuangan (ISAK 35) */
+.fr-table td{padding:8px 14px; font-size:12.5px}
+.fr-table tr.fr-sect td{background:#EEF3FA; color:var(--navy); letter-spacing:.03em; font-size:12px; border-top:2px solid var(--line)}
+.fr-table tr.bud-total td{border-top:1.5px solid var(--line)}
+
+/* Tutup Buku (Akuntansi ISAK 35) */
+.cl-banner{background:#FFF3DD; border:1px solid #F5D9A0; color:#B07800; border-radius:10px; padding:12px 14px; font-size:12.5px; line-height:1.5; font-weight:600}
+.cl-surplus{background:#F1F3F7; border-radius:10px; padding:16px; text-align:center; margin-top:14px}
+.cl-surplus span{display:block; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:700}
+.cl-surplus b{display:block; font-size:1.5rem; margin:4px 0 2px}

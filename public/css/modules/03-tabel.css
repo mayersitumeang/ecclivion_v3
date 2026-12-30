@@ -1,0 +1,104 @@
+/* Ecclivion — 03-tabel.css · Toolbar & tabel
+   Pecahan dari styles.css. Urutan pemuatan di index.html dipertahankan. */
+/* ---------- Toolbar / table ---------- */
+.toolbar{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px;
+}
+.search-wrap{position:relative; flex:1; min-width:230px; max-width:400px}
+.search-wrap svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:var(--muted)}
+.search-input{
+  width:100%; padding:10px 12px 10px 38px; border:1.5px solid var(--line);
+  border-radius:10px; font-family:inherit; font-size:.87rem; background:#fff; color:var(--ink);
+}
+.search-input:focus{outline:2px solid var(--blue-500); outline-offset:1px; border-color:var(--blue-500)}
+select.mini{
+  padding:9px 11px; border:1.5px solid var(--line); border-radius:10px;
+  font-family:inherit; font-size:.83rem; font-weight:600; background:#fff; color:var(--ink); cursor:pointer;
+}
+.btn{
+  display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+  border:0; border-radius:10px; padding:10px 16px;
+  font-size:.85rem; font-weight:700; transition:filter .15s, background .15s;
+}
+.btn svg{width:16px; height:16px}
+.btn-gold{background:linear-gradient(135deg, var(--gold-500), var(--gold-600)); color:#fff; box-shadow:0 6px 14px -6px rgba(217,142,4,.6)}
+.btn-gold:hover{filter:brightness(1.06)}
+.btn-blue{background:var(--blue-600); color:#fff}
+.btn-blue:hover{background:var(--navy-800)}
+.btn-ghost{background:transparent; color:var(--blue-600); border:1.5px solid var(--line)}
+.btn-ghost:hover{background:var(--sky-100)}
+.btn-danger{background:#FBEAE8; color:var(--danger)}
+.btn-danger:hover{background:#F6D8D4}
+.btn:disabled, .btn[disabled],
+button:disabled, button[disabled],
+.btn-mini:disabled, .btn-mini[disabled],
+.icon-btn:disabled, .icon-btn[disabled]{
+  opacity:0.42 !important;
+  cursor:not-allowed !important;
+  pointer-events:none !important;
+  box-shadow:none !important;
+  filter:grayscale(0.6) !important;
+}
+
+.table-card{padding:0; overflow:hidden}
+.table-wrap{overflow-x:auto}
+table.data{width:100%; border-collapse:collapse; font-size:.85rem}
+table.data th{
+  text-align:left; padding:12px 16px; white-space:nowrap;
+  font-size:.68rem; letter-spacing:.09em; text-transform:uppercase; font-weight:800;
+  color:var(--navy-800); background:var(--sky-100); border-bottom:1px solid var(--line);
+  cursor:pointer; user-select:none;
+}
+table.data th .arrow{color:var(--gold-600); font-size:.75rem}
+table.data td{padding:11px 16px; border-bottom:1px solid var(--line); vertical-align:middle}
+table.data tbody tr{cursor:pointer; transition:background .12s}
+table.data tbody tr:hover{background:#F7FAFE}
+.cell-name{display:flex; align-items:center; gap:11px; min-width:210px}
+.avatar-s{
+  width:34px; height:34px; border-radius:50%; flex:none; color:#fff;
+  font-size:.72rem; font-weight:800; display:flex; align-items:center; justify-content:center;
+}
+.cell-name .nm{font-weight:700; line-height:1.2}
+.cell-name .no{font-size:.7rem; color:var(--muted)}
+.badge{
+  display:inline-block; padding:3px 11px; border-radius:99px;
+  font-size:.7rem; font-weight:800; letter-spacing:.02em;
+}
+.badge.aktif{background:#E2F5EC; color:var(--ok)}
+.badge.pindah{background:var(--gold-100); color:var(--gold-600)}
+.badge.meninggal{background:#EDEFF3; color:#68758A}
+.muted{color:var(--muted)}
+
+.table-foot{
+  display:flex; align-items:center; gap:12px; padding:13px 16px;
+  font-size:.79rem; color:var(--muted); flex-wrap:wrap;
+}
+.pager{margin-left:auto; display:flex; gap:5px}
+.pager button{
+  min-width:34px; height:34px; border-radius:9px; border:1.5px solid var(--line);
+  background:#fff; cursor:pointer; font-weight:700; font-size:.8rem; color:var(--ink);
+  transition:background .12s;
+}
+.pager button:hover:not(:disabled){background:var(--sky-100)}
+.pager button.cur{background:var(--blue-600); border-color:var(--blue-600); color:#fff}
+.pager button:disabled{opacity:.4; cursor:default}
+
+
+/* ------------------------------------------------------------
+   KOLOM AKSI
+   Tombol aksi disusun sebaris dan tidak pernah terpotong. Sel
+   diberi jarak antar tombol yang seragam agar tampilannya rapi
+   di semua menu, tanpa perlu menyetel lebar satu per satu.
+   ------------------------------------------------------------ */
+table.data td:has(.icon-btn), table.data td:has(.btn-sm){ white-space:nowrap; }
+table.data td:has(> .icon-btn), table.data td:has(> .btn-sm){
+  text-align:center; padding-left:6px; padding-right:6px;
+}
+table.data td .icon-btn + .icon-btn,
+table.data td .icon-btn + .btn-sm,
+table.data td .btn-sm + .icon-btn,
+table.data td .btn-sm + .btn-sm{ margin-left:4px; }
+/* Baris tombol aksi berbasis flex (dipakai Jurnal Umum) */
+table.data td .aksi-row{
+  display:flex; gap:4px; justify-content:center; align-items:center; flex-wrap:nowrap;
+}
