@@ -5,9 +5,9 @@
   "main": "server/index.js",
   "scripts": {
     "start": "node server/index.js",
-    "db:create": "createdb ecclivion || true",
-    "db:schema": "psql -d ecclivion -f db/schema.sql",
-    "db:seed": "psql -d ecclivion -f db/seed.sql",
+    "db:create": "node db/run.js create",
+    "db:schema": "node db/run.js db/schema.sql",
+    "db:seed": "node db/run.js db/seed.sql",
     "db:setup": "npm run db:create && npm run db:schema && npm run db:seed"
   },
   "dependencies": {
